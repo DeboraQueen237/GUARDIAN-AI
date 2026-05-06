@@ -83,13 +83,13 @@ Future<void> main() async {
   await NotificationService.instance.initialize();
 
   // 4 ── Background sync (WorkManager)
-  await Workmanager().initialize(callbackDispatcher, isInDebugMode: false);
+  await Workmanager().initialize(callbackDispatcher);
   await Workmanager().registerPeriodicTask(
     'guardians-sync',
     SyncService.periodicSyncTask,
     frequency: const Duration(minutes: 15),
     constraints: Constraints(networkType: NetworkType.connected),
-    existingWorkPolicy: ExistingWorkPolicy.keep,
+    existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
   );
 
   // 5 ── Run the app inside a ProviderScope (Riverpod root).

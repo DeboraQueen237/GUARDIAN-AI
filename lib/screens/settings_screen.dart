@@ -283,7 +283,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 const TextStyle(color: AppColors.textHint, fontSize: 12)),
         value: value,
         onChanged: onChanged,
-        activeColor: AppColors.accent,
+        activeTrackColor: AppColors.accent,
       ),
     );
   }

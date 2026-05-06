@@ -45,7 +45,7 @@ class RiskHeatmapLayer extends StatelessWidget {
       color: _riskColor(effectiveRisk),
       borderColor: _riskBorderColor(effectiveRisk),
       borderStrokeWidth: 1.5,
-      isFilled: true,
+      // color is set above which enables filling
       label: zone.zoneName,
       labelStyle: TextStyle(
         color: Colors.white.withValues(alpha: 0.7),

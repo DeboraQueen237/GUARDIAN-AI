@@ -10,6 +10,36 @@ import '../services/local_database_service.dart';
 import '../services/supabase_service.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Error mapping
+// ─────────────────────────────────────────────────────────────────────────────
+
+String _mapAuthError(Object error) {
+  if (error is AuthApiException) {
+    switch (error.code) {
+      case 'invalid_credentials':
+        return 'Email ou mot de passe incorrect. Veuillez réessayer.';
+      case 'user_not_found':
+        return 'Aucun compte trouvé avec cet email.';
+      case 'email_exists':
+        return 'Un compte existe déjà avec cet email.';
+      case 'weak_password':
+        return 'Le mot de passe est trop faible. Utilisez au moins 6 caractères.';
+      case 'anonymous_provider_disabled':
+        return 'La connexion anonyme n\'est pas activée. Utilisez un email.';
+      case 'bad_json':
+      case 'validation_failed':
+        return 'Veuillez vérifier vos informations et réessayer.';
+      default:
+        return 'Erreur d\'authentification : ${error.message}';
+    }
+  }
+  if (error is AuthException) {
+    return 'Erreur d\'authentification : ${error.message}';
+  }
+  return 'Une erreur inattendue s\'est produite. Veuillez réessayer.';
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // State
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -96,7 +126,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
       await _supa.signInAnonymously();
       state = state.copyWith(isLoading: false);
     } catch (e) {
-      state = state.copyWith(isLoading: false, error: e.toString());
+      state = state.copyWith(isLoading: false, error: _mapAuthError(e));
     }
   }
 
@@ -107,7 +137,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
       await _supa.signInWithEmail(email, password);
       state = state.copyWith(isLoading: false);
     } catch (e) {
-      state = state.copyWith(isLoading: false, error: e.toString());
+      state = state.copyWith(isLoading: false, error: _mapAuthError(e));
     }
   }
 
@@ -119,7 +149,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
       await _supa.signUp(email, password, fullName, phone);
       state = state.copyWith(isLoading: false);
     } catch (e) {
-      state = state.copyWith(isLoading: false, error: e.toString());
+      state = state.copyWith(isLoading: false, error: _mapAuthError(e));
     }
   }
 

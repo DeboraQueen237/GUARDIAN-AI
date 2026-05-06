@@ -70,7 +70,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
         decoration: const BoxDecoration(gradient: AppColors.darkGradient),
         child: Center(
           child: AnimatedBuilder(
-            listenable: _controller,
+            animation: _controller,
             builder: (context, child) {
               return Opacity(
                 opacity: _opacityAnimation.value,
@@ -149,20 +149,4 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   }
 }
 
-/// A wrapper for AnimatedBuilder to be used in builds.
-class AnimatedBuilder extends AnimatedWidget {
-  final Widget Function(BuildContext, Widget?) builder;
-  final Widget? child;
 
-  const AnimatedBuilder({
-    super.key,
-    required super.listenable,
-    required this.builder,
-    this.child,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return builder(context, child);
-  }
-}

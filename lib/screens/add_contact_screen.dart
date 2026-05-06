@@ -161,7 +161,7 @@ class _AddContactScreenState extends ConsumerState<AddContactScreen> {
                 color: AppColors.textHint, fontSize: 12)),
         value: value,
         onChanged: onChanged,
-        activeColor: AppColors.accent,
+        activeTrackColor: AppColors.accent,
       ),
     );
   }

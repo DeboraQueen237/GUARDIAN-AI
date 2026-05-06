@@ -49,7 +49,7 @@ dependencies:
   flutter_local_notifications: ^18.0.1
 
   # ── Background Work ─────────────────────────────────────────
-  workmanager: ^0.5.2
+  workmanager: ^0.9.0+3
 
   # ── Security ─────────────────────────────────────────────────
   flutter_secure_storage: ^9.2.3
@@ -79,6 +79,9 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^5.0.0
 
+dependency_overrides:
+  record_linux: ^1.3.0
+
 flutter:
   uses-material-design: true
   generate: true
@@ -87,8 +90,3 @@ flutter:
     - assets/ml/
     - assets/images/
     - assets/icons/
-
-  # fonts:
-  #   - family: GuardiansIcons
-  #     fonts:
-  #       - asset: assets/fonts/GuardiansIcons.ttf

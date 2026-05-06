@@ -403,11 +403,13 @@ class AudioDetectionService {
     _speech.listen(
       onResult: _onSpeechResult,
       localeId: _currentLocaleId,
-      listenMode: stt.ListenMode.dictation,
-      cancelOnError: false,
-      partialResults: true, // Get words as they're spoken, don't wait
       listenFor: const Duration(seconds: 30), // Max listen duration
       pauseFor: const Duration(seconds: 3), // Pause detection
+      listenOptions: stt.SpeechListenOptions(
+        listenMode: stt.ListenMode.dictation,
+        cancelOnError: false,
+        partialResults: true, // Get words as they're spoken, don't wait
+      ),
     );
   }
 
