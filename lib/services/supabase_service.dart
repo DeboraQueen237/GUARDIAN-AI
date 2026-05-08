@@ -60,17 +60,9 @@ class SupabaseService {
       data: {'full_name': fullName, 'phone': phone},
     );
 
-    // Also insert into the users table.
-    if (response.user != null) {
-      await _client.from(Tables.users).upsert({
-        'id': response.user!.id,
-        'email': email,
-        'phone': phone,
-        'full_name': fullName,
-        'created_at': DateTime.now().toIso8601String(),
-        'updated_at': DateTime.now().toIso8601String(),
-      });
-    }
+    // NE PAS insérer manuellement dans public.users —
+    // le trigger handle_new_user() s'en charge automatiquement
+    // côté Supabase dès que auth.signUp() réussit.
     return response;
   }
 
@@ -200,7 +192,7 @@ class SupabaseService {
   /// Fetch active community reports (less than 2 hours old).
   Future<List<CommunityReport>> fetchActiveCommunityReports() async {
     final cutoff =
-        DateTime.now().subtract(AppGeo.reportExpiry).toIso8601String();
+    DateTime.now().subtract(AppGeo.reportExpiry).toIso8601String();
     final data = await _client
         .from(Tables.communityReports)
         .select()
@@ -262,67 +254,67 @@ class SupabaseService {
 
   /// Subscribe to realtime position updates for a specific device.
   RealtimeChannel subscribeToDevicePositions(
-    String deviceId,
-    void Function(Position) onPosition,
-  ) {
+      String deviceId,
+      void Function(Position) onPosition,
+      ) {
     return _client
         .channel('positions:$deviceId')
         .onPostgresChanges(
-          event: PostgresChangeEvent.insert,
-          schema: 'public',
-          table: Tables.positions,
-          filter: PostgresChangeFilter(
-            type: PostgresChangeFilterType.eq,
-            column: 'device_id',
-            value: deviceId,
-          ),
-          callback: (payload) {
-            final pos = Position.fromJson(payload.newRecord);
-            onPosition(pos);
-          },
-        )
+      event: PostgresChangeEvent.insert,
+      schema: 'public',
+      table: Tables.positions,
+      filter: PostgresChangeFilter(
+        type: PostgresChangeFilterType.eq,
+        column: 'device_id',
+        value: deviceId,
+      ),
+      callback: (payload) {
+        final pos = Position.fromJson(payload.newRecord);
+        onPosition(pos);
+      },
+    )
         .subscribe();
   }
 
   /// Subscribe to realtime alert events for a specific device.
   RealtimeChannel subscribeToAlerts(
-    String deviceId,
-    void Function(Alert) onAlert,
-  ) {
+      String deviceId,
+      void Function(Alert) onAlert,
+      ) {
     return _client
         .channel('alerts:$deviceId')
         .onPostgresChanges(
-          event: PostgresChangeEvent.insert,
-          schema: 'public',
-          table: Tables.alerts,
-          filter: PostgresChangeFilter(
-            type: PostgresChangeFilterType.eq,
-            column: 'device_id',
-            value: deviceId,
-          ),
-          callback: (payload) {
-            final alert = Alert.fromJson(payload.newRecord);
-            onAlert(alert);
-          },
-        )
+      event: PostgresChangeEvent.insert,
+      schema: 'public',
+      table: Tables.alerts,
+      filter: PostgresChangeFilter(
+        type: PostgresChangeFilterType.eq,
+        column: 'device_id',
+        value: deviceId,
+      ),
+      callback: (payload) {
+        final alert = Alert.fromJson(payload.newRecord);
+        onAlert(alert);
+      },
+    )
         .subscribe();
   }
 
   /// Subscribe to realtime community reports.
   RealtimeChannel subscribeToCommunityReports(
-    void Function(CommunityReport) onReport,
-  ) {
+      void Function(CommunityReport) onReport,
+      ) {
     return _client
         .channel('community_reports')
         .onPostgresChanges(
-          event: PostgresChangeEvent.insert,
-          schema: 'public',
-          table: Tables.communityReports,
-          callback: (payload) {
-            final report = CommunityReport.fromJson(payload.newRecord);
-            onReport(report);
-          },
-        )
+      event: PostgresChangeEvent.insert,
+      schema: 'public',
+      table: Tables.communityReports,
+      callback: (payload) {
+        final report = CommunityReport.fromJson(payload.newRecord);
+        onReport(report);
+      },
+    )
         .subscribe();
   }
 
